@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Autoinstruccional - SIDOC</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-teal-500 p-2 rounded-lg text-slate-900">
+                    <i class="fa-solid fa-folder-open text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">SIDOC</h1>
+                    <p class="text-xs text-slate-400">Curso Virtual Autoinstruccional</p>
+                </div>
+            </div>
+            
+            <!-- Global Progress Tracker -->
+            <div class="flex items-center space-x-4 mt-2 sm:mt-0">
+                <div class="hidden md:block text-right">
+                    <span class="text-xs text-slate-400">Progreso del Curso</span>
+                    <div class="text-sm font-semibold text-teal-400" id="progress-text">0% Completado</div>
+                </div>
+                <div class="w-32 bg-slate-700 rounded-full h-2.5">
+                    <div class="bg-teal-400 h-2.5 rounded-full transition-all duration-500" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <button onclick="resetCourseProgress()" class="text-slate-400 hover:text-rose-400 text-xs py-1 px-2 rounded border border-slate-700 hover:border-rose-400 transition" title="Reiniciar Progreso">
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
+        <span id="toast-icon" class="text-teal-400"><i class="fa-solid fa-circle-check"></i></span>
+        <span id="toast-message" class="text-sm font-medium">¡Progreso guardado con éxito!</span>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="lg:w-80 flex-shrink-0">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sticky top-20">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4 px-2">Estructura del Curso</h2>
+                
+                <nav class="space-y-1 max-h-[calc(100vh-220px)] overflow-y-auto pr-1">
+                    <!-- SECTION 1 -->
+                    <div>
+                        <button onclick="toggleSubmenu('sub1')" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition text-left font-semibold text-sm text-slate-700">
+                            <span class="flex items-center"><i class="fa-solid fa-circle-info text-teal-600 mr-2"></i> 1. Información & Inicio</span>
+                            <i id="sub1-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                        <div id="sub1" class="pl-6 space-y-1 mt-1">
+                            <a href="#" onclick="loadLesson('bienvenida')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Bienvenida del Curso</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-bienvenida"></i>
+                            </a>
+                            <a href="#" onclick="loadLesson('objetivos')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Objetivos y Normativa Legal</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-objetivos"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2 -->
+                    <div class="pt-2">
+                        <button onclick="toggleSubmenu('sub2')" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition text-left font-semibold text-sm text-slate-700">
+                            <span class="flex items-center"><i class="fa-solid fa-gears text-indigo-600 mr-2"></i> 2. Primeros Pasos</span>
+                            <i id="sub2-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                        <div id="sub2" class="pl-6 space-y-1 mt-1">
+                            <a href="#" onclick="loadLesson('firmaec')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Instalación de FirmaEC</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-firmaec"></i>
+                            </a>
+                            <a href="#" onclick="loadLesson('estructura_general')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Estructura del Sistema</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-estructura_general"></i>
+                            </a>
+                            <a href="#" onclick="loadLesson('acceso_sidoc')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Acceder y Entorno SIDOC</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-acceso_sidoc"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3 -->
+                    <div class="pt-2">
+                        <button onclick="toggleSubmenu('sub3')" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition text-left font-semibold text-sm text-slate-700">
+                            <span class="flex items-center"><i class="fa-solid fa-file-signature text-emerald-600 mr-2"></i> 3. Gestión Documental</span>
+                            <i id="sub3-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                        <div id="sub3" class="pl-6 space-y-1 mt-1">
+                            <a href="#" onclick="loadLesson('crear_doc')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Elaboración de Documentos</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-crear_doc"></i>
+                            </a>
+                            <a href="#" onclick="loadLesson('tareas_responder')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Tareas y Respuestas</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-tareas_responder"></i>
+                            </a>
+                            <a href="#" onclick="loadLesson('h5p_preguntas')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Práctica H5P: Gestión</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-h5p_preguntas"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4 -->
+                    <div class="pt-2">
+                        <button onclick="toggleSubmenu('sub4')" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition text-left font-semibold text-sm text-slate-700">
+                            <span class="flex items-center"><i class="fa-solid fa-inbox text-amber-600 mr-2"></i> 4. Las 9 Bandejas</span>
+                            <i id="sub4-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                        <div id="sub4" class="pl-6 space-y-1 mt-1">
+                            <a href="#" onclick="loadLesson('bandejas')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Explorador de Bandejas</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-bandejas"></i>
+                            </a>
+                            <a href="#" onclick="loadLesson('h5p_drag')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Práctica H5P: Arrastrar</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-h5p_drag"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 5 -->
+                    <div class="pt-2">
+                        <button onclick="toggleSubmenu('sub5')" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition text-left font-semibold text-sm text-slate-700">
+                            <span class="flex items-center"><i class="fa-solid fa-box-archive text-blue-600 mr-2"></i> 5. Archivo & Cierre</span>
+                            <i id="sub5-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                        <div id="sub5" class="pl-6 space-y-1 mt-1">
+                            <a href="#" onclick="loadLesson('gestion_archivo')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Gestión de Archivo</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-gestion_archivo"></i>
+                            </a>
+                            <a href="#" onclick="loadLesson('seccion_cierre')" class="menu-item block p-2 rounded-md text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-between">
+                                <span>Acciones de Cierre</span>
+                                <i class="fa-regular fa-circle text-slate-300" id="check-seccion_cierre"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- FINAL EVALUATION -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <a href="#" onclick="loadLesson('evaluacion')" class="menu-item flex items-center justify-between p-2 rounded-lg bg-teal-50 text-teal-900 hover:bg-teal-100 transition font-bold text-sm">
+                            <span class="flex items-center"><i class="fa-solid fa-graduation-cap mr-2"></i> Evaluación Final</span>
+                            <i class="fa-regular fa-circle text-teal-600" id="check-evaluacion"></i>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- COURSE MAIN WINDOW -->
+        <main class="flex-grow bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 flex flex-col justify-between min-h-[600px]">
+            
+            <!-- Dynamic Lesson Content -->
+            <div id="lesson-content">
+                <!-- Welcome/Default State loaded on boot -->
+                <div class="text-center py-12 max-w-2xl mx-auto">
+                    <div class="bg-teal-50 text-teal-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 text-3xl">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Bienvenido al Curso SIDOC</h2>
+                    <p class="text-slate-500 mt-4 leading-relaxed">
+                        Sistema de Gestión Documental y Archivo. Este entorno de autoaprendizaje interactivo está diseñado para capacitarte de forma autónoma en la generación, administración, firma digital y archivado de documentos institucionales.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+                        <button onclick="loadLesson('bienvenida')" class="bg-teal-600 hover:bg-teal-700 text-white font-medium px-6 py-3 rounded-xl transition duration-150 flex items-center justify-center">
+                            ¡Comenzar el Curso! <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls & Mark Completed Button -->
+            <div class="mt-12 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <button id="btn-prev" onclick="navigateLesson(-1)" class="w-full sm:w-auto px-4 py-2 border border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50 transition text-sm font-medium flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                </button>
+                
+                <button id="btn-complete" onclick="markCurrentCompleted()" class="w-full sm:w-auto px-6 py-2.5 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition text-sm flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-check-double mr-2"></i> Marcar como Completado
+                </button>
+                
+                <button id="btn-next" onclick="navigateLesson(1)" class="w-full sm:w-auto px-4 py-2 border border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50 transition text-sm font-medium flex items-center justify-center">
+                    Siguiente <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- MAIN FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 border-t border-slate-800 text-center text-xs">
+        <p>© 2026 Sistema de Gestión Documental y Archivo (SIDOC) - Universidad Nacional de Loja</p>
+        <p class="mt-1 text-slate-600">Material de entrenamiento interactivo autoinstruccional para personal institucional</p>
+    </footer>
+
+    <!-- INTERACTIVE DATA STRUCTURE & SCRIPTS -->
+    <script>
+        // Track completed lessons using local memory
+        let completedLessons = {};
+        let currentLessonKey = "";
+
+        // List of keys in chronological order
+        const lessonsOrder = [
+            'bienvenida',
+            'objetivos',
+            'firmaec',
+            'estructura_general',
+            'acceso_sidoc',
+            'crear_doc',
+            'tareas_responder',
+            'h5p_preguntas',
+            'bandejas',
+            'h5p_drag',
+            'gestion_archivo',
+            'seccion_cierre',
+            'evaluacion'
+        ];
+
+        // Lesson contents mapped by key
+        const lessonsData = {
+            'bienvenida': {
+                title: "1. Bienvenida al Curso Autoinstruccional SIDOC",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-teal-50 text-teal-600 rounded-lg text-lg"><i class="fa-solid fa-door-open"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Bienvenida e Introducción</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-2">¡Hola y bienvenido a tu capacitación!</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                    El presente curso interactivo tiene como finalidad dotarte de los conocimientos y destrezas necesarias para operar el **Sistema de Gestión Documental y Archivo (SIDOC)**.
+                                </p>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                    Este curso se imparte de forma <strong>autoinstruccional</strong>, lo que significa que tú controlas el ritmo. Podrás avanzar entre las lecciones, realizar ejercicios prácticos que simulan la plataforma real y medir tus conocimientos con simuladores de actividades H5P.
+                                </p>
+                                <div class="bg-teal-50 border-l-4 border-teal-500 p-3 rounded-r-lg">
+                                    <p class="text-xs text-teal-900 font-medium">
+                                        <i class="fa-solid fa-lightbulb mr-1 text-teal-600"></i> 
+                                        <strong>Tip:</strong> Sigue el orden establecido y realiza los simuladores prácticos para prepararte para la evaluación final.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-100 border rounded-2xl overflow-hidden shadow-inner flex flex-col items-center justify-center p-6 text-center h-64 relative">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80')"></div>
+                                <div class="relative z-10">
+                                    <div class="bg-white rounded-full w-14 h-14 flex items-center justify-center mx-auto shadow-md mb-4 text-teal-600 hover:scale-110 cursor-pointer transition">
+                                        <i class="fa-solid fa-play text-xl ml-1"></i>
+                                    </div>
+                                    <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Video de Introducción</h4>
+                                    <p class="text-[11px] text-slate-400 mt-1 max-w-xs">Introducción a la estructura del sistema y gestión del curso</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border p-4 shadow-sm">
+                            <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center">
+                                <i class="fa-solid fa-compass text-teal-600 mr-2"></i> Ruta de Aprendizaje Recomendada
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mt-3">
+                                <div class="bg-slate-50 p-2.5 rounded-lg border">
+                                    <span class="font-bold text-teal-600 block mb-1">MÓDULO I</span>
+                                    FirmaEC, instalación y conceptos básicos de gestión.
+                                </div>
+                                <div class="bg-slate-50 p-2.5 rounded-lg border">
+                                    <span class="font-bold text-indigo-600 block mb-1">MÓDULO II</span>
+                                    Creación de documentos, firmas y respuesta de tareas.
+                                </div>
+                                <div class="bg-slate-50 p-2.5 rounded-lg border">
+                                    <span class="font-bold text-emerald-600 block mb-1">MÓDULO III</span>
+                                    Flujos de bandejas de entrada, gestión de archivo y evaluación.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'objetivos': {
+                title: "2. Objetivos y Normativa Legal",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-teal-50 text-teal-600 rounded-lg text-lg"><i class="fa-solid fa-gavel"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Objetivos de la Capacitación y Normativa Legal</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Objetivos -->
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-slate-800 border-l-4 border-teal-600 pl-2">Objetivos de Aprendizaje</h3>
+                                <ul class="space-y-3 text-xs text-slate-600">
+                                    <li class="flex items-start">
+                                        <i class="fa-solid fa-circle-check text-emerald-500 mr-2 mt-0.5"></i>
+                                        <span><strong>Comprender la Estructura:</strong> Reconocer la arquitectura general del flujo de correspondencia y archivo institucional.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa-solid fa-circle-check text-emerald-500 mr-2 mt-0.5"></i>
+                                        <span><strong>Dominar la Firma Digital:</strong> Instalar y configurar FirmaEC para rubricar documentos válidamente.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa-solid fa-circle-check text-emerald-500 mr-2 mt-0.5"></i>
+                                        <span><strong>Gestionar Trámites:</strong> Elaborar, reasignar, informar y responder todo tipo de comunicaciones internas y externas.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Normativa -->
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-slate-800 border-l-4 border-indigo-600 pl-2">Marco y Normativa Legal</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    La gestión documental digital no es solo una optimización técnica; está respaldada por mandatos de ley que otorgan la misma validez a los documentos electrónicos y firmas digitales que a los físicos.
+                                </p>
+                                <div class="space-y-2">
+                                    <div class="bg-indigo-50 p-2.5 rounded-lg text-xs text-slate-700">
+                                        <strong>Ley de Comercio Electrónico y Firmas:</strong> Regula las firmas electrónicas dándoles la misma equivalencia legal que la firma manuscrita.
+                                    </div>
+                                    <div class="bg-indigo-50 p-2.5 rounded-lg text-xs text-slate-700">
+                                        <strong>Norma Técnica de Gestión Documental:</strong> Directrices para la clasificación, archivado y conservación de la documentación del sector público.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border rounded-xl p-4 mt-4">
+                            <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center">
+                                <i class="fa-solid fa-circle-info text-blue-600 mr-2"></i> Glosario de Términos Clave
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mt-3">
+                                <div>
+                                    <span class="font-bold text-slate-700 block">Firma Electrónica:</span>
+                                    <span>Datos en forma electrónica consignados en un mensaje de datos, asociados al firmante.</span>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700 block">Documento Digitalizado:</span>
+                                    <span>Representación digital de un documento originalmente físico (vía scanner o foto).</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'firmaec': {
+                title: "3. Instalación de la Aplicativa FirmaEC",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-indigo-50 text-indigo-600 rounded-lg text-lg"><i class="fa-solid fa-key"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Instalación del aplicativo FirmaEC</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            <strong>FirmaEC</strong> es el software oficial provisto por el Gobierno Nacional para firmar digitalmente archivos PDF y verificar firmas. Es indispensable para enviar documentos oficiales en SIDOC.
+                        </p>
+
+                        <!-- Interactive Installer Simulation -->
+                        <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+                            <div class="bg-slate-800 text-white px-4 py-2 flex items-center justify-between text-xs font-mono">
+                                <span>Simulador de Instalación de FirmaEC v3.0</span>
+                                <div class="flex space-x-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="p-6 bg-slate-50 text-slate-700 text-xs space-y-4" id="installer-screen">
+                                <!-- Step 1 -->
+                                <div id="inst-step-1" class="text-center py-6 space-y-4">
+                                    <i class="fa-solid fa-download text-4xl text-slate-400"></i>
+                                    <div>
+                                        <p class="font-bold text-sm text-slate-800">Paso 1: Descargar el instalador</p>
+                                        <p class="text-slate-500 mt-1">Selecciona el sistema operativo de tu computador de trabajo institucional:</p>
+                                    </div>
+                                    <div class="flex flex-wrap justify-center gap-3 mt-3">
+                                        <button onclick="installerNext(2, 'Windows')" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded font-semibold flex items-center transition">
+                                            <i class="fa-brands fa-windows mr-2"></i> Windows (64-bit)
+                                        </button>
+                                        <button onclick="installerNext(2, 'Linux')" class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded font-semibold flex items-center transition">
+                                            <i class="fa-brands fa-linux mr-2"></i> Linux (Ubuntu)
+                                        </button>
+                                        <button onclick="installerNext(2, 'MacOS')" class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded font-semibold flex items-center transition">
+                                            <i class="fa-brands fa-apple mr-2"></i> macOS (Intel/M1)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'estructura_general': {
+                title: "4. Estructura General del Sistema de Gestión Documental",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-indigo-50 text-indigo-600 rounded-lg text-lg"><i class="fa-solid fa-sitemap"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Estructura General del Sistema de Gestión Documental y Archivo</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            El flujo documental en el sector público sigue un ciclo de vida normado diseñado para garantizar la transparencia, agilidad y el correcto resguardo del patrimonio documental.
+                        </p>
+
+                        <!-- Workflow Visual Block -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center mt-6">
+                            <div class="bg-teal-50 border border-teal-200 p-4 rounded-xl flex flex-col justify-between">
+                                <div class="text-teal-600 text-2xl mb-2"><i class="fa-solid fa-pen-nib"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-xs">1. Elaboración</h4>
+                                    <p class="text-[11px] text-slate-500 mt-1">Creación de memorandos, oficios o circulares.</p>
+                                </div>
+                            </div>
+                            <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-xl flex flex-col justify-between">
+                                <div class="text-indigo-600 text-2xl mb-2"><i class="fa-solid fa-signature"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-xs">2. Firma y Envío</h4>
+                                    <p class="text-[11px] text-slate-500 mt-1">Rubricación con FirmaEC y despacho digital.</p>
+                                </div>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl flex flex-col justify-between">
+                                <div class="text-amber-600 text-2xl mb-2"><i class="fa-solid fa-arrows-spin"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-xs">3. Trámite y Respuesta</h4>
+                                    <p class="text-[11px] text-slate-500 mt-1">Reasignación, informes o contestación de documentos.</p>
+                                </div>
+                            </div>
+                            <div class="bg-rose-50 border border-rose-200 p-4 rounded-xl flex flex-col justify-between">
+                                <div class="text-rose-600 text-2xl mb-2"><i class="fa-solid fa-box-open"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-xs">4. Archivo</h4>
+                                    <p class="text-[11px] text-slate-500 mt-1">Clasificación, digitalización y almacenamiento definitivo.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info Accordion Card -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-slate-800 text-sm mb-2"><i class="fa-solid fa-circle-exclamation text-amber-500 mr-2"></i> Importancia del Flujo</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Cada paso genera un registro indeleble y un número correlativo automático (ej: UNL-CARRERA-2026-0001-M). Esto previene la pérdida de documentos, asegura que los plazos de contestación no se venzan y asigna responsabilidades claras a cada servidor público en el flujo de trabajo.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            'acceso_sidoc': {
+                title: "5. Acceder y Entorno SIDOC",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-indigo-50 text-indigo-600 rounded-lg text-lg"><i class="fa-solid fa-arrow-right-to-bracket"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Acceder al Sistema y Estructura del Entorno</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            Para acceder a SIDOC debes contar con tus credenciales institucionales habilitadas por el área de Tecnologías de la Información.
+                        </p>
+
+                        <!-- Mock Web Platform View -->
+                        <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+                            <div class="bg-slate-900 text-white px-4 py-2 flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                                </div>
+                                <span class="font-mono text-slate-400">https://sidoc.institucion.edu.ec/login</span>
+                                <span><i class="fa-solid fa-lock text-emerald-400 mr-1"></i> Conexión segura</span>
+                            </div>
+                            
+                            <div class="p-6 bg-slate-50 grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-xs">
+                                <!-- Form Component -->
+                                <div class="bg-white p-5 rounded-lg border shadow-sm max-w-sm w-full mx-auto space-y-3">
+                                    <div class="text-center pb-2">
+                                        <h4 class="font-bold text-slate-800 text-sm">Inicio de Sesión</h4>
+                                        <p class="text-[10px] text-slate-400">Ingrese sus credenciales de funcionario</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 mb-1">Cédula o Usuario</label>
+                                        <input type="text" id="mock-user" value="1150282398" class="w-full border p-1.5 rounded text-xs focus:ring-1 focus:ring-teal-500 focus:outline-none" readonly>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 mb-1">Contraseña</label>
+                                        <input type="password" value="••••••••••••" class="w-full border p-1.5 rounded text-xs focus:ring-1 focus:ring-teal-500 focus:outline-none" readonly>
+                                    </div>
+                                    <button onclick="loginSimulation()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-1.5 rounded text-xs transition">
+                                        Acceder a SIDOC
+                                    </button>
+                                </div>
+
+                                <!-- Text Component -->
+                                <div class="space-y-3">
+                                    <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                        <i class="fa-solid fa-circle-check text-teal-600 mr-2"></i> Elementos del Login
+                                    </h4>
+                                    <ul class="space-y-2 text-slate-600">
+                                        <li><strong>Usuario:</strong> Habitualmente coincide con su número de identificación (cédula) o correo institucional.</li>
+                                        <li><strong>Recuperación de Clave:</strong> Si olvida sus credenciales, la plataforma permite el restablecimiento automático enviado un enlace de reinicio a su dirección electrónica.</li>
+                                        <li><strong>Firma Requerida:</strong> Para ciertos envíos, se le exigirá cargar su firma física digitalizada en formato JPG o PNG además de su archivo de FirmaEC.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'crear_doc': {
+                title: "6. Elaboración de un Documento",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-lg"><i class="fa-solid fa-file-circle-plus"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Elaboración de un Documento (Simulador Completo)</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            La elaboración es la primera fase del flujo de correspondencia. En este paso defines el tipo de documento, el destinatario, el asunto, el contenido y los adjuntos.
+                        </p>
+
+                        <!-- Document Creation Interactive App -->
+                        <div class="bg-white border rounded-xl shadow-sm overflow-hidden text-xs">
+                            <div class="bg-slate-800 text-white px-4 py-2.5 flex justify-between items-center">
+                                <span class="font-semibold"><i class="fa-solid fa-file-signature mr-1.5 text-teal-400"></i> Nuevo Documento en SIDOC</span>
+                                <span class="text-[10px] bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full font-mono">Simulador Activo</span>
+                            </div>
+
+                            <div class="p-4 bg-slate-50 space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Col Left -->
+                                    <div class="space-y-3">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">A. Tipo de Documento</label>
+                                            <select id="doc-type" class="w-full border p-1.5 rounded focus:ring-1 focus:ring-teal-500 bg-white">
+                                                <option value="Memorando">Memorando (Interno)</option>
+                                                <option value="Oficio">Oficio (Externo)</option>
+                                                <option value="Circular">Circular (Múltiples destinos)</option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">B. Destinatario (Buscar en Directorio)</label>
+                                            <div class="flex space-x-1">
+                                                <input type="text" id="doc-dest" placeholder="Nombre o cargo..." class="w-full border p-1.5 rounded focus:ring-1 focus:ring-teal-500 bg-white">
+                                                <button onclick="searchRecipient()" class="bg-slate-800 text-white px-3 rounded hover:bg-slate-700">Buscar</button>
+                                            </div>
+                                            <span class="text-[10px] text-slate-400 mt-1 block" id="recipient-status">No seleccionado</span>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">C. Asunto</label>
+                                            <input type="text" id="doc-subject" placeholder="Ej: Solicitud de Vacaciones..." class="w-full border p-1.5 rounded focus:ring-1 focus:ring-teal-500 bg-white">
+                                        </div>
+                                    </div>
+
+                                    <!-- Col Right -->
+                                    <div class="space-y-3">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">D. Adjuntar Archivos (Soporte)</label>
+                                            <div class="border-2 border-dashed border-slate-300 rounded p-3 text-center bg-white hover:border-teal-500 transition cursor-pointer" onclick="triggerFileSim()">
+                                                <i class="fa-solid fa-cloud-arrow-up text-lg text-slate-400" id="file-icon"></i>
+                                                <p class="text-[10px] text-slate-500 mt-1" id="file-label">Arrastra archivos aquí o haz clic</p>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">E. Cuerpo del Mensaje</label>
+                                            <textarea id="doc-body" rows="3" placeholder="Redacte el cuerpo de la comunicación aquí..." class="w-full border p-1.5 rounded focus:ring-1 focus:ring-teal-500 bg-white"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action bar -->
+                                <div class="pt-2 border-t flex flex-wrap gap-2 justify-end">
+                                    <button onclick="showCustomMessage('Documento guardado temporalmente en la bandeja En Elaboración.', 'info')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-3 py-1.5 rounded">Guardar Borrador</button>
+                                    <button onclick="submitDocSim()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-4 py-1.5 rounded flex items-center">
+                                        <i class="fa-solid fa-signature mr-1"></i> Firmar y Enviar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'tareas_responder': {
+                title: "7. Gestión de Tareas y Responder Documentos",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-lg"><i class="fa-solid fa-arrows-spin"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Gestión de Tareas y Responder un Documento</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            Cuando un trámite ingresa a tu bandeja de recibidos, no solo puedes archivarlo; a menudo debes delegar actividades, reasignar para que otro funcionario lo solvente, o **responderlo** oficialmente para dar solución.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                    <i class="fa-solid fa-reply text-indigo-600 mr-2"></i> Responder un Documento
+                                </h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    Al presionar el botón "Responder", el sistema SIDOC abre automáticamente un nuevo borrador que asocia automáticamente el número del documento origen como referencia (Ej: "En respuesta a: UNL-DIR-2026-0032").
+                                </p>
+                                <div class="bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-600">
+                                    <strong>Beneficio:</strong> Garantiza la trazabilidad histórica completa del trámite, permitiendo que cualquier auditor visualice el hilo de mensajes desde la petición inicial hasta la solución.
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                    <i class="fa-solid fa-tasks text-emerald-600 mr-2"></i> Gestión de Tareas
+                                </h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    SIDOC permite la asignación de tareas internas. Un director puede reasignar un oficio recibido a un docente o analista de su equipo, fijando un tiempo límite de respuesta e ingresando instrucciones.
+                                </p>
+                                <ul class="text-[11px] text-slate-600 space-y-1">
+                                    <li><i class="fa-solid fa-caret-right text-teal-600 mr-1"></i> <strong>Reasignar:</strong> Transfiere la responsabilidad principal.</li>
+                                    <li><i class="fa-solid fa-caret-right text-teal-600 mr-1"></i> <strong>Informar:</strong> Envía una copia de conocimiento.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'h5p_preguntas': {
+                title: "8. Práctica H5P: Gestión Documental",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-lg"><i class="fa-solid fa-gamepad"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Actividad de Práctica Interactiva (H5P - Preguntas)</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            Ponga a prueba sus conocimientos adquiridos sobre los flujos de elaboración y respuesta de trámites en SIDOC.
+                        </p>
+
+                        <!-- Mock H5P Activity Window -->
+                        <div class="bg-white rounded-xl border shadow-sm overflow-hidden max-w-2xl mx-auto">
+                            <div class="bg-indigo-950 text-white px-4 py-2.5 flex items-center justify-between text-xs">
+                                <span class="font-bold"><i class="fa-solid fa-puzzle-piece mr-2 text-indigo-400"></i> Cuestionario de Opción Múltiple</span>
+                                <span class="text-[10px] bg-indigo-800 px-2 py-0.5 rounded">H5P Engine Emulator</span>
+                            </div>
+
+                            <div class="p-6 bg-slate-50 space-y-6" id="h5p-content">
+                                <!-- Q1 Screen -->
+                                <div id="h5p-q1" class="space-y-4">
+                                    <div class="flex items-center space-x-2 text-xs font-bold text-slate-400 uppercase">
+                                        <span>Pregunta 1 de 2</span>
+                                    </div>
+                                    <p class="font-bold text-slate-800 text-sm">¿Cuál es el beneficio de utilizar la función "Responder" en lugar de redactar un documento nuevo de forma aislada?</p>
+                                    
+                                    <div class="space-y-2">
+                                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                                            <input type="radio" name="h5p-q1-ans" value="wrong" class="mr-3">
+                                            <span class="text-xs text-slate-600">El documento se envía automáticamente sin necesidad de firmarlo digitalmente.</span>
+                                        </label>
+                                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                                            <input type="radio" name="h5p-q1-ans" value="correct" class="mr-3">
+                                            <span class="text-xs text-slate-600">Se asocia el nuevo documento al original, garantizando la trazabilidad y el historial del trámite.</span>
+                                        </label>
+                                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                                            <input type="radio" name="h5p-q1-ans" value="wrong-2" class="mr-3">
+                                            <span class="text-xs text-slate-600">Permite evadir el uso de FirmaEC para el envío definitivo.</span>
+                                        </label>
+                                    </div>
+
+                                    <button onclick="checkH5PQ1()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded text-xs transition">Comprobar Respuesta</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'bandejas': {
+                title: "9. Bandejas de Documentos",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-amber-50 text-amber-600 rounded-lg text-lg"><i class="fa-solid fa-inboxes"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Bandeja de Documentos - Explorador Interactivo</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            SIDOC utiliza una estructura de 9 bandejas de entrada para ordenar tu correspondencia según su estatus actual. Explora cada bandeja para conocer su utilidad precisa:
+                        </p>
+
+                        <!-- Dynamic Tray Explorer -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Left: List -->
+                            <div class="bg-white border rounded-xl p-3 shadow-sm space-y-1">
+                                <button onclick="selectTray('elaboracion')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between bg-slate-100 text-slate-900" id="tray-btn-elaboracion">
+                                    <span><i class="fa-solid fa-pen-ruler mr-2 text-amber-500"></i> En Elaboración</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <button onclick="selectTray('recibidos')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600" id="tray-btn-recibidos">
+                                    <span><i class="fa-solid fa-envelope mr-2 text-blue-500"></i> Recibidos</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <button onclick="selectTray('enviados')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600" id="tray-btn-enviados">
+                                    <span><i class="fa-solid fa-paper-plane mr-2 text-emerald-500"></i> Enviados</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <button onclick="selectTray('noenviados')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600" id="tray-btn-noenviados">
+                                    <span><i class="fa-solid fa-triangle-exclamation mr-2 text-rose-500"></i> No Enviados</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <button onclick="selectTray('eliminados')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600" id="tray-btn-eliminados">
+                                    <span><i class="fa-solid fa-trash mr-2 text-slate-500"></i> Eliminados</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <button onclick="selectTray('reasignados')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600" id="tray-btn-reasignados">
+                                    <span><i class="fa-solid fa-user-gear mr-2 text-indigo-500"></i> Reasignados</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <button onclick="selectTray('archivados')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600" id="tray-btn-archivados">
+                                    <span><i class="fa-solid fa-box-archive mr-2 text-violet-500"></i> Archivados</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <button onclick="selectTray('informados')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600" id="tray-btn-informados">
+                                    <span><i class="fa-solid fa-circle-info mr-2 text-teal-500"></i> Informados</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                                <button onclick="selectTray('compartidas')" class="tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600" id="tray-btn-compartidas">
+                                    <span><i class="fa-solid fa-share-nodes mr-2 text-sky-500"></i> Compartidas</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                            </div>
+
+                            <!-- Right: Explanation Card -->
+                            <div class="bg-slate-50 border rounded-xl p-5 md:col-span-2 flex flex-col justify-between" id="tray-info-container">
+                                <div class="space-y-3">
+                                    <h4 class="font-bold text-slate-800 text-sm flex items-center" id="tray-info-title">
+                                        <i class="fa-solid fa-pen-ruler mr-2 text-amber-500"></i> Bandeja En Elaboración
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed" id="tray-info-desc">
+                                        Esta bandeja almacena todos los borradores de documentos que has creado pero que aún no has firmado digitalmente ni enviado al destinatario final. Puedes editarlos, borrarlos o agregarles adjuntos libremente antes de su despacho formal.
+                                    </p>
+                                </div>
+                                <div class="bg-white p-3 rounded border mt-4 text-[11px] text-slate-500" id="tray-info-tip">
+                                    <strong>Caso de uso:</strong> Ideal cuando estás redactando un informe complejo que toma varias horas y deseas guardar el avance para seguir al día siguiente.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'h5p_drag': {
+                title: "10. Práctica H5P: Clasificación de Bandejas",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-amber-50 text-amber-600 rounded-lg text-lg"><i class="fa-solid fa-gamepad"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Actividad Práctica: Clasificación de Bandejas (Drag & Drop)</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            Arrastra y asocia cada bandeja con su definición exacta. Presiona "Comprobar" para validar tu desempeño.
+                        </p>
+
+                        <!-- Drag Drop Board -->
+                        <div class="bg-white rounded-xl border shadow-sm p-6 max-w-2xl mx-auto space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Cards to drag -->
+                                <div class="space-y-2">
+                                    <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider mb-2">Bandejas</h4>
+                                    <div class="bg-teal-50 border border-teal-200 p-2.5 rounded-lg text-xs font-semibold cursor-pointer text-slate-700 text-center shadow-sm" id="drag-1" draggable="true" ondragstart="drag(event)">
+                                        Bandeja de Recibidos
+                                    </div>
+                                    <div class="bg-indigo-50 border border-indigo-200 p-2.5 rounded-lg text-xs font-semibold cursor-pointer text-slate-700 text-center shadow-sm" id="drag-2" draggable="true" ondragstart="drag(event)">
+                                        Bandeja En Elaboración
+                                    </div>
+                                    <div class="bg-violet-50 border border-violet-200 p-2.5 rounded-lg text-xs font-semibold cursor-pointer text-slate-700 text-center shadow-sm" id="drag-3" draggable="true" ondragstart="drag(event)">
+                                        Bandeja Reasignados
+                                    </div>
+                                </div>
+
+                                <!-- Drop Targets -->
+                                <div class="space-y-3">
+                                    <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider mb-2">Definiciones</h4>
+                                    
+                                    <div class="border rounded-lg p-3 bg-slate-50 min-h-[70px] flex flex-col justify-center space-y-1" ondragover="allowDrop(event)" ondrop="drop(event, 'drop-target-elaboracion')">
+                                        <p class="text-[10px] text-slate-500 font-bold">"Guarda los documentos borrador listos para editar"</p>
+                                        <div class="drop-target min-h-[30px] rounded border border-dashed border-slate-300 bg-white flex items-center justify-center text-xs" id="drop-target-elaboracion">
+                                            Suelte aquí
+                                        </div>
+                                    </div>
+
+                                    <div class="border rounded-lg p-3 bg-slate-50 min-h-[70px] flex flex-col justify-center space-y-1" ondragover="allowDrop(event)" ondrop="drop(event, 'drop-target-recibidos')">
+                                        <p class="text-[10px] text-slate-500 font-bold">"Aloja trámites entrantes pendientes de atención"</p>
+                                        <div class="drop-target min-h-[30px] rounded border border-dashed border-slate-300 bg-white flex items-center justify-center text-xs" id="drop-target-recibidos">
+                                            Suelte aquí
+                                        </div>
+                                    </div>
+
+                                    <div class="border rounded-lg p-3 bg-slate-50 min-h-[70px] flex flex-col justify-center space-y-1" ondragover="allowDrop(event)" ondrop="drop(event, 'drop-target-reasignados')">
+                                        <p class="text-[10px] text-slate-500 font-bold">"Trámites que delegaste o te delegaron otros"</p>
+                                        <div class="drop-target min-h-[30px] rounded border border-dashed border-slate-300 bg-white flex items-center justify-center text-xs" id="drop-target-reasignados">
+                                            Suelte aquí
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-right pt-4 border-t">
+                                <button onclick="checkDragDropAnswers()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded text-xs transition">
+                                    Comprobar Clasificación
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'gestion_archivo': {
+                title: "11. Gestión de Archivo",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-blue-50 text-blue-600 rounded-lg text-lg"><i class="fa-solid fa-box-archive"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Gestión de Archivo Físico y Digital</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            El archivo es la etapa final donde se determina la clasificación lógica y la disposición del documento físico/digital de acuerdo con los tiempos de conservación institucional.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                            <!-- Digitalization -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                    <i class="fa-solid fa-cloud-arrow-up text-blue-600 mr-2"></i> Documento Digitalizado
+                                </h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    Permite incorporar correspondencia que originalmente ingresó de forma física (en papel) por ventanilla. El analista escanea el documento físico, extrae los metadatos relevantes del remitente y carga el archivo PDF al sistema, guardando el original en archivo físico.
+                                </p>
+                            </div>
+
+                            <!-- Archival Standards -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                    <i class="fa-solid fa-list-check text-emerald-600 mr-2"></i> Normas de Organización
+                                </h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    Todo archivo debe estar clasificado lógicamente por:
+                                </p>
+                                <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4">
+                                    <li><strong>Serie Documental:</strong> Según la función de la oficina (ej: actas, contratos).</li>
+                                    <li><strong>Orden Cronológico:</strong> Organizado estrictamente por fecha de expedición.</li>
+                                    <li><strong>Metadatos Básicos:</strong> Remitente, destinatario, asunto y número de documento.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'seccion_cierre': {
+                title: "12. Acciones Especiales de Cierre",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-blue-50 text-blue-600 rounded-lg text-lg"><i class="fa-solid fa-sliders"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Sección de Cierre: Acciones Especiales</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            Aprenda las acciones avanzadas necesarias en la gestión diaria para atender solicitudes ciudadanas externas y dar de baja documentos.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                            <div class="bg-white border rounded-xl p-5 space-y-3">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                    <i class="fa-solid fa-user-plus text-teal-600 mr-2"></i> Crear Ciudadano en SIDOC
+                                </h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    Si un oficio proviene de un ciudadano externo que no es funcionario de la institución, primero debes registrarlo en la base de datos nacional ingresando su número de cédula, nombres completos, correo y teléfono de contacto para que el sistema le notifique su trámite.
+                                </p>
+                                <button onclick="simulateAddCitizen()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-1 text-[10px] rounded font-semibold flex items-center transition">
+                                    <i class="fa-solid fa-address-card mr-1"></i> Simular Registro de Ciudadano
+                                </button>
+                            </div>
+
+                            <div class="bg-white border rounded-xl p-5 space-y-3">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                    <i class="fa-solid fa-print text-indigo-600 mr-2"></i> Imprimir y Archivar
+                                </h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    Aquellas comunicaciones firmadas únicamente con Firma Electrónica **no requieren ser impresas** obligatoriamente para archivo físico, salvo que existan requerimientos específicos de un ente de control externo o auditoría externa.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'evaluacion': {
+                title: "Evaluación Final",
+                html: `
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 border-b pb-4 border-slate-100">
+                            <span class="p-2 bg-teal-50 text-teal-600 rounded-lg text-lg"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <h2 class="text-2xl font-bold text-slate-900">Evaluación Final del Curso Autoinstruccional</h2>
+                        </div>
+
+                        <p class="text-sm text-slate-600">
+                            Para aprobar este curso y recibir tu certificado oficial, debes responder correctamente al menos **4 de las 5 preguntas** planteadas.
+                        </p>
+
+                        <div class="bg-white border rounded-xl shadow-sm overflow-hidden" id="exam-card">
+                            <div class="p-6 space-y-6">
+                                <!-- Q1 -->
+                                <div class="space-y-2">
+                                    <p class="font-bold text-slate-800 text-xs">PREGUNTA 1: ¿Qué aplicativo del Gobierno Nacional es requerido obligatoriamente para rubricar documentos en SIDOC?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q1" value="a" class="mr-2"> <span>A) CertificadoEC</span>
+                                        </label>
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q1" value="b" class="mr-2"> <span>B) FirmaEC</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Q2 -->
+                                <div class="space-y-2 pt-4 border-t border-slate-100">
+                                    <p class="font-bold text-slate-800 text-xs">PREGUNTA 2: ¿En qué bandeja se almacenan los documentos borrador que aún no han sido firmados?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q2" value="a" class="mr-2"> <span>A) Recibidos</span>
+                                        </label>
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q2" value="b" class="mr-2"> <span>B) En Elaboración</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Q3 -->
+                                <div class="space-y-2 pt-4 border-t border-slate-100">
+                                    <p class="font-bold text-slate-800 text-xs">PREGUNTA 3: Al responder un documento recibido, ¿se mantiene la trazabilidad del trámite original?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q3" value="a" class="mr-2"> <span>A) Sí, asocia el número origen</span>
+                                        </label>
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q3" value="b" class="mr-2"> <span>B) No, es un flujo aislado</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Q4 -->
+                                <div class="space-y-2 pt-4 border-t border-slate-100">
+                                    <p class="font-bold text-slate-800 text-xs">PREGUNTA 4: ¿Es obligatorio imprimir para el archivo físico todos los documentos que tienen firma digital autorizada?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q4" value="a" class="mr-2"> <span>A) Sí, siempre es obligatorio</span>
+                                        </label>
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q4" value="b" class="mr-2"> <span>B) No, no se requiere salvo excepciones</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Q5 -->
+                                <div class="space-y-2 pt-4 border-t border-slate-100">
+                                    <p class="font-bold text-slate-800 text-xs">PREGUNTA 5: Si el remitente es un ciudadano externo sin cuenta institucional, ¿qué acción previa debe realizarse?</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q5" value="a" class="mr-2"> <span>A) Crear Ciudadano en la base de datos</span>
+                                        </label>
+                                        <label class="flex items-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                            <input type="radio" name="ex-q5" value="b" class="mr-2"> <span>B) Forzar el envío sin remitente</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="pt-6 border-t flex justify-center">
+                                    <button onclick="gradeExam()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow">
+                                        Enviar Respuestas Evaluadas
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Initialize Course
+        window.onload = function() {
+            loadLesson('bienvenida');
+            updateProgressUI();
+        };
+
+        function showCustomMessage(text, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            if (type === 'error') {
+                toastIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg"></i>';
+            } else if (type === 'info') {
+                toastIcon.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 text-lg"></i>';
+            } else {
+                toastIcon.innerHTML = '<i class="fa-solid fa-circle-check text-teal-400 text-lg"></i>';
+            }
+
+            toastMessage.textContent = text;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        // Toggle collapsible navigation submenus
+        function toggleSubmenu(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.classList.remove('rotate-180');
+            } else {
+                el.classList.add('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // Load Lesson into View
+        function loadLesson(key) {
+            currentLessonKey = key;
+            const contentDiv = document.getElementById('lesson-content');
+            
+            // Set dynamic html
+            contentDiv.innerHTML = lessonsData[key].html;
+
+            // Update Active Menu classes
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => {
+                item.classList.remove('bg-teal-50', 'text-teal-900', 'font-bold');
+            });
+
+            // Adjust navigation control states
+            const prevBtn = document.getElementById('btn-prev');
+            const nextBtn = document.getElementById('btn-next');
+            const compBtn = document.getElementById('btn-complete');
+
+            const currentIndex = lessonsOrder.indexOf(key);
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === lessonsOrder.length - 1;
+
+            if (completedLessons[key]) {
+                compBtn.innerHTML = '<i class="fa-solid fa-check-double mr-2"></i> Completado';
+                compBtn.className = "w-full sm:w-auto px-6 py-2.5 bg-slate-200 text-slate-700 font-semibold rounded-lg hover:bg-slate-300 transition text-sm flex items-center justify-center";
+            } else {
+                compBtn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Marcar como Completado';
+                compBtn.className = "w-full sm:w-auto px-6 py-2.5 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition text-sm flex items-center justify-center shadow-sm";
+            }
+
+            // Scroll content area back to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mark lesson as completed
+        function markCurrentCompleted() {
+            if (!currentLessonKey) return;
+            completedLessons[currentLessonKey] = true;
+            
+            // Save state & visual indicator update
+            const checkIcon = document.getElementById('check-' + currentLessonKey);
+            if (checkIcon) {
+                checkIcon.className = "fa-solid fa-circle-check text-teal-600";
+            }
+
+            showCustomMessage("¡Lección completada! Tu progreso se ha actualizado.");
+            updateProgressUI();
+
+            // Auto Toggle state button to completed look
+            const compBtn = document.getElementById('btn-complete');
+            compBtn.innerHTML = '<i class="fa-solid fa-check-double mr-2"></i> Completado';
+            compBtn.className = "w-full sm:w-auto px-6 py-2.5 bg-slate-200 text-slate-700 font-semibold rounded-lg hover:bg-slate-300 transition text-sm flex items-center justify-center";
+        }
+
+        // Update Global progress values
+        function updateProgressUI() {
+            const total = lessonsOrder.length;
+            const completedCount = Object.keys(completedLessons).length;
+            const percent = Math.round((completedCount / total) * 100);
+
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('progress-text').textContent = percent + '% Completado';
+
+            // Sync menu icons on reload or state update
+            lessonsOrder.forEach(key => {
+                const icon = document.getElementById('check-' + key);
+                if (icon) {
+                    if (completedLessons[key]) {
+                        icon.className = "fa-solid fa-circle-check text-teal-600";
+                    } else {
+                        icon.className = "fa-regular fa-circle text-slate-300";
+                    }
+                }
+            });
+        }
+
+        // Reset course stats
+        function resetCourseProgress() {
+            completedLessons = {};
+            lessonsOrder.forEach(key => {
+                const icon = document.getElementById('check-' + key);
+                if (icon) icon.className = "fa-regular fa-circle text-slate-300";
+            });
+            updateProgressUI();
+            showCustomMessage("Se ha reiniciado el progreso del curso correctamente.", "info");
+            loadLesson('bienvenida');
+        }
+
+        // Step back/forward
+        function navigateLesson(direction) {
+            const currentIndex = lessonsOrder.indexOf(currentLessonKey);
+            const targetIndex = currentIndex + direction;
+            if (targetIndex >= 0 && targetIndex < lessonsOrder.length) {
+                loadLesson(lessonsOrder[targetIndex]);
+            }
+        }
+
+        /* SIMULATOR: FIRMAEC INSTALLATION */
+        function installerNext(step, system = 'Windows') {
+            const screen = document.getElementById('installer-screen');
+            if (step === 2) {
+                screen.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <i class="fa-solid fa-spinner fa-spin text-4xl text-teal-600"></i>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Descargando FirmaEC para ${system}...</p>
+                            <p class="text-slate-400 mt-1">Por favor espere a que finalice la descarga del paquete oficial.</p>
+                        </div>
+                    </div>
+                `;
+                setTimeout(() => {
+                    screen.innerHTML = `
+                        <div class="space-y-4">
+                            <div class="bg-white border rounded-lg p-4 max-w-sm mx-auto shadow-sm">
+                                <h4 class="font-bold text-slate-800 text-center mb-3">Asistente de Configuración de FirmaEC</h4>
+                                <p class="text-[11px] text-slate-500 mb-4">Este asistente le guiará en la instalación del sistema de firmas en su sistema operativo.</p>
+                                <div class="bg-slate-100 rounded h-1.5 w-full overflow-hidden">
+                                    <div class="bg-teal-500 h-1.5 w-1/2 rounded animate-pulse"></div>
+                                </div>
+                                <div class="flex justify-end space-x-2 mt-4 pt-3 border-t">
+                                    <button class="px-3 py-1 bg-slate-200 text-slate-600 rounded">Atrás</button>
+                                    <button onclick="installerNext(3, '${system}')" class="px-3 py-1 bg-teal-600 text-white rounded font-bold hover:bg-teal-700">Siguiente</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }, 1500);
+            } else if (step === 3) {
+                screen.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <i class="fa-solid fa-circle-check text-4xl text-emerald-500 animate-bounce"></i>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">¡Instalación Exitosa!</p>
+                            <p class="text-slate-500 mt-1">FirmaEC se instaló exitosamente. Ahora está listo para firmar todos los trámites generados en SIDOC.</p>
+                        </div>
+                        <button onclick="resetInstallerSim()" class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded transition">
+                            Volver al Inicio del Instalador
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function resetInstallerSim() {
+            const screen = document.getElementById('installer-screen');
+            screen.innerHTML = `
+                <div id="inst-step-1" class="text-center py-6 space-y-4">
+                    <i class="fa-solid fa-download text-4xl text-slate-400"></i>
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">Paso 1: Descargar el instalador</p>
+                        <p class="text-slate-500 mt-1">Selecciona el sistema operativo de tu computador de trabajo institucional:</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3 mt-3">
+                        <button onclick="installerNext(2, 'Windows')" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded font-semibold flex items-center transition">
+                            <i class="fa-brands fa-windows mr-2"></i> Windows (64-bit)
+                        </button>
+                        <button onclick="installerNext(2, 'Linux')" class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded font-semibold flex items-center transition">
+                            <i class="fa-brands fa-linux mr-2"></i> Linux (Ubuntu)
+                        </button>
+                        <button onclick="installerNext(2, 'MacOS')" class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded font-semibold flex items-center transition">
+                            <i class="fa-brands fa-apple mr-2"></i> macOS (Intel/M1)
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* SIMULATOR: LOGIN ACTION */
+        function loginSimulation() {
+            const user = document.getElementById('mock-user').value;
+            if (!user) {
+                showCustomMessage("Por favor ingrese su usuario", "error");
+                return;
+            }
+            showCustomMessage("Sesión de analista validada e iniciada con éxito.");
+        }
+
+        /* SIMULATOR: ELABORACIÓN DE UN DOCUMENTO */
+        let selectedRecipient = null;
+        let selectedFile = null;
+
+        function searchRecipient() {
+            const searchVal = document.getElementById('doc-dest').value.trim();
+            if (!searchVal) {
+                showCustomMessage("Ingrese el nombre de un cargo o funcionario para buscar en el directorio.", "error");
+                return;
+            }
+            selectedRecipient = "Dra. Ana Lucía Guerrero (Directora de Planificación UNL)";
+            document.getElementById('recipient-status').innerHTML = `<i class="fa-solid fa-user-check text-teal-600"></i> Seleccionado: <strong class="text-slate-700">${selectedRecipient}</strong>`;
+            showCustomMessage("Destinatario encontrado y seleccionado del directorio institucional.");
+        }
+
+        function triggerFileSim() {
+            selectedFile = "Oficio_Soporte_Presupuestario.pdf (1.2 MB)";
+            document.getElementById('file-icon').className = "fa-solid fa-file-pdf text-rose-500 text-lg";
+            document.getElementById('file-label').innerHTML = `<span class="text-emerald-600 font-bold">Archivo Cargado:</span> ${selectedFile}`;
+            showCustomMessage("Archivo de soporte cargado correctamente al borrador del documento.");
+        }
+
+        function submitDocSim() {
+            const type = document.getElementById('doc-type').value;
+            const subject = document.getElementById('doc-subject').value.trim();
+            const body = document.getElementById('doc-body').value.trim();
+
+            if (!selectedRecipient) {
+                showCustomMessage("Por favor, busque y seleccione primero un destinatario en el campo (B).", "error");
+                return;
+            }
+            if (!subject) {
+                showCustomMessage("Por favor, ingrese el asunto del documento en el campo (C).", "error");
+                return;
+            }
+            if (!body) {
+                showCustomMessage("Por favor, redacte el cuerpo del documento en el campo (E).", "error");
+                return;
+            }
+
+            // Document flow simulation modal
+            const contentDiv = document.getElementById('lesson-content');
+            contentDiv.innerHTML = `
+                <div class="space-y-6 max-w-lg mx-auto text-center py-8">
+                    <div class="w-16 h-16 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center mx-auto text-3xl animate-bounce">
+                        <i class="fa-solid fa-signature"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-bold text-slate-800">Iniciando Firma Electrónica con FirmaEC</h3>
+                        <p class="text-xs text-slate-500">Conectando con el agente instalado en su computadora...</p>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-4 border rounded-xl space-y-3 text-left text-xs">
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-400">Tipo:</span> <strong>${type}</strong></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-400">Asunto:</span> <strong>${subject}</strong></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-slate-400">Para:</span> <strong>${selectedRecipient}</strong></div>
+                        <div class="flex justify-between pb-1"><span class="text-slate-400">Firma digital requerida:</span> <span class="text-emerald-600 font-bold">VÁLIDA</span></div>
+                    </div>
+
+                    <div class="bg-white p-3 border border-dashed rounded-lg inline-block text-xs">
+                        <span class="text-slate-500">Código de Despacho Asignado de forma automática:</span>
+                        <div class="font-mono font-bold text-slate-900 mt-1">UNL-SGD-2026-0043-M</div>
+                    </div>
+
+                    <div class="flex space-x-3 justify-center pt-4">
+                        <button onclick="loadLesson('crear_doc')" class="px-4 py-2 border rounded-lg text-xs font-semibold hover:bg-slate-50 text-slate-600">Atrás (Modificar)</button>
+                        <button onclick="completeDocSubmission()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold">Confirmar Envío Oficial</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function completeDocSubmission() {
+            showCustomMessage("¡El documento ha sido firmado con FirmaEC y enviado a la bandeja de destino!");
+            loadLesson('crear_doc');
+        }
+
+        /* TRASH / EXPLAINING DRAG AND DROP EXERCISES */
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev, targetId) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            const targetElement = document.getElementById(targetId);
+
+            // Append into drop target
+            targetElement.innerHTML = "";
+            targetElement.appendChild(draggedElement);
+            targetElement.classList.add('border-solid', 'border-teal-500', 'bg-teal-50');
+            targetElement.classList.remove('border-dashed', 'border-slate-300');
+        }
+
+        function checkDragDropAnswers() {
+            const dropElab = document.getElementById('drop-target-elaboracion').firstElementChild;
+            const dropRecib = document.getElementById('drop-target-recibidos').firstElementChild;
+            const dropReas = document.getElementById('drop-target-reasignados').firstElementChild;
+
+            if (!dropElab || !dropRecib || !dropReas) {
+                showCustomMessage("Por favor clasifique las tres bandejas arrastrando los bloques a sus casillas.", "error");
+                return;
+            }
+
+            let correct = true;
+            if (dropElab.id !== 'drag-2') correct = false;
+            if (dropRecib.id !== 'drag-1') correct = false;
+            if (dropReas.id !== 'drag-3') correct = false;
+
+            if (correct) {
+                showCustomMessage("¡Excelente! Has clasificado cada bandeja con su definición exacta de forma impecable.");
+            } else {
+                showCustomMessage("Una o más respuestas están mal emparejadas. Inténtalo de nuevo.", "error");
+            }
+        }
+
+        /* SIMULATOR: EXTRAS */
+        function simulateAddCitizen() {
+            showCustomMessage("Formulario interactivo: Ciudadano externo registrado. Se ha asignado ID de ciudadano unificado para trámites.");
+        }
+
+        // H5P Q1 Verification
+        function checkH5PQ1() {
+            const checkedAns = document.querySelector('input[name="h5p-q1-ans"]:checked');
+            if (!checkedAns) {
+                showCustomMessage("Seleccione una respuesta para comprobar.", "error");
+                return;
+            }
+
+            const h5pBox = document.getElementById('h5p-content');
+
+            if (checkedAns.value === 'correct') {
+                h5pBox.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <i class="fa-solid fa-circle-check text-5xl text-emerald-500 animate-pulse"></i>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">¡Correcto!</p>
+                            <p class="text-xs text-slate-500 mt-1">Al presionar "Responder", SIDOC enlaza el número de origen al nuevo borrador, asegurando un expediente electrónico continuo y transparente.</p>
+                        </div>
+                        <button onclick="loadH5PQ2()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded text-xs font-semibold transition">
+                            Siguiente Pregunta
+                        </button>
+                    </div>
+                `;
+            } else {
+                showCustomMessage("Respuesta incorrecta. Recuerda que la respuesta asegura la trazabilidad y evita procesos aislados.", "error");
+            }
+        }
+
+        function loadH5PQ2() {
+            const h5pBox = document.getElementById('h5p-content');
+            h5pBox.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2 text-xs font-bold text-slate-400 uppercase">
+                        <span>Pregunta 2 de 2</span>
+                    </div>
+                    <p class="font-bold text-slate-800 text-sm">¿Cuál es la función del módulo "Reasignar" en SIDOC?</p>
+                    
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="h5p-q2-ans" value="correct" class="mr-3">
+                            <span class="text-xs text-slate-600">Delegar o transferir formalmente la atención de un trámite a otro servidor de la institución.</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="h5p-q2-ans" value="wrong" class="mr-3">
+                            <span class="text-xs text-slate-600">Eliminar definitivamente un documento borrador de la base de datos de SIDOC.</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="h5p-q2-ans" value="wrong-2" class="mr-3">
+                            <span class="text-xs text-slate-600">Imprimir físicamente el documento en papel membretado.</span>
+                        </label>
+                    </div>
+
+                    <button onclick="checkH5PQ2()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded text-xs transition">Comprobar Respuesta</button>
+                </div>
+            `;
+        }
+
+        function checkH5PQ2() {
+            const checkedAns = document.querySelector('input[name="h5p-q2-ans"]:checked');
+            if (!checkedAns) {
+                showCustomMessage("Seleccione una respuesta para comprobar.", "error");
+                return;
+            }
+
+            const h5pBox = document.getElementById('h5p-content');
+
+            if (checkedAns.value === 'correct') {
+                h5pBox.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <i class="fa-solid fa-trophy text-5xl text-amber-500"></i>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">¡Actividad H5P Completada con Éxito!</p>
+                            <p class="text-xs text-slate-500 mt-1">Has respondido correctamente todas las preguntas de este bloque de práctica.</p>
+                        </div>
+                        <button onclick="loadLesson('h5p_preguntas')" class="bg-slate-800 text-white px-4 py-2 rounded text-xs font-semibold transition">
+                            Volver a Empezar
+                        </button>
+                    </div>
+                `;
+            } else {
+                showCustomMessage("Respuesta incorrecta. La reasignación se usa para derivar y delegar correspondencia de forma oficial.", "error");
+            }
+        }
+
+        /* 9 TRAYS DICTIONARY SELECTOR */
+        const trayExplorations = {
+            'elaboracion': {
+                title: "Bandeja En Elaboración",
+                desc: "Esta bandeja almacena todos los borradores de documentos que has creado pero que aún no han sido firmados digitalmente ni despachados formalmente. Permite la edición continua, modificación de anexos y borrado.",
+                tip: "Caso práctico: Es ideal para redactar propuestas largas o informes que requieran el visto bueno de un superior antes de firmarse con FirmaEC.",
+                icon: "fa-solid fa-pen-ruler text-amber-500"
+            },
+            'recibidos': {
+                title: "Bandeja de Recibidos",
+                desc: "Aloja toda la correspondencia que te ha sido enviada oficialmente por otros funcionarios o ciudadanos externos. Cada ingreso tiene un código único y fecha de recepción para controlar tus plazos de respuesta.",
+                tip: "Acciones principales: Desde aquí puedes ver, responder, informar, reasignar o archivar directamente la solicitud.",
+                icon: "fa-solid fa-envelope text-blue-500"
+            },
+            'enviados': {
+                title: "Bandeja de Enviados",
+                desc: "Contiene la correspondencia formal que ya firmaste y despachaste. Sirve de respaldo histórico definitivo con fecha y hora exacta del envío electrónico.",
+                tip: "Importancia: Una vez que un documento entra aquí, no puede ser modificado ni eliminado bajo ningún concepto legal.",
+                icon: "fa-solid fa-paper-plane text-emerald-500"
+            },
+            'noenviados': {
+                title: "Bandeja de No Enviados",
+                desc: "Si ocurre un error en la conexión, una falla de credenciales al momento del envío o una firma que no se completó correctamente, el documento se guardará temporalmente aquí.",
+                tip: "Sugerencia: Revisa tus conexiones de red o el aplicativo FirmaEC para volver a intentar el reenvío de estos trámites.",
+                icon: "fa-solid fa-triangle-exclamation text-rose-500"
+            },
+            'eliminados': {
+                title: "Bandeja de Eliminados",
+                desc: "Los borradores que fueron descartados se mueven temporalmente aquí, funcionando como una papelera de reciclaje lógica.",
+                tip: "Restricción: Solo es posible eliminar borradores creados. Un documento firmado y enviado formalmente nunca podrá eliminarse de los registros.",
+                icon: "fa-solid fa-trash text-slate-500"
+            },
+            'reasignados': {
+                title: "Bandeja de Reasignados",
+                desc: "Guarda un registro detallado de todas las asignaciones o tareas de correspondencia que has delegado a otros miembros del equipo o que te han delegado a ti.",
+                tip: "Seguimiento: Permite al emisor ver si el analista ya procesó y contestó el documento derivado.",
+                icon: "fa-solid fa-user-gear text-indigo-500"
+            },
+            'archivados': {
+                title: "Bandeja de Archivados",
+                desc: "Trámites resueltos que ya han cumplido su ciclo de vida activo en la oficina. Al archivar, liberas tu bandeja de Recibidos de documentos pendientes.",
+                tip: "Búsqueda: Se organizan de forma cronológica y puedes recuperarlos para consulta rápida en cualquier momento.",
+                icon: "fa-solid fa-box-archive text-violet-500"
+            },
+            'informados': {
+                title: "Bandeja de Informados",
+                desc: "Cuando se envía correspondencia en la que no eres el destinatario principal, sino que se te copia únicamente de conocimiento general. No requiere respuesta formal de tu parte.",
+                tip: "Orden: Permite clasificar por separado para mantener limpia tu bandeja principal de trabajo pendiente.",
+                icon: "fa-solid fa-circle-info text-teal-500"
+            },
+            'compartidas': {
+                title: "Bandeja de Compartidas",
+                desc: "Buzón especial que te permite compartir carpetas específicas de tu correspondencia con otros funcionarios del departamento para trabajos conjuntos o de supervisión.",
+                tip: "Uso: Excelente para que los asistentes puedan ver la correspondencia autorizada del Director sin necesidad de compartir credenciales.",
+                icon: "fa-solid fa-share-nodes text-sky-500"
+            }
+        };
+
+        function selectTray(trayKey) {
+            // Update Active Buttons styles
+            const btns = document.querySelectorAll('.tray-btn');
+            btns.forEach(b => {
+                b.className = "tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between hover:bg-slate-50 text-slate-600";
+            });
+
+            const activeBtn = document.getElementById('tray-btn-' + trayKey);
+            activeBtn.className = "tray-btn w-full p-2 rounded text-left text-xs font-semibold flex items-center justify-between bg-slate-100 text-slate-900";
+
+            // Update explanation content
+            const tray = trayExplorations[trayKey];
+            document.getElementById('tray-info-title').innerHTML = `<i class="${tray.icon} mr-2"></i> ${tray.title}`;
+            document.getElementById('tray-info-desc').textContent = tray.desc;
+            document.getElementById('tray-info-tip').innerHTML = `<strong>Caso de uso:</strong> ${tray.tip}`;
+        }
+
+        /* FINAL GRADING & CERTIFICATE GENERATION */
+        function gradeExam() {
+            const exQ1 = document.querySelector('input[name="ex-q1"]:checked');
+            const exQ2 = document.querySelector('input[name="ex-q2"]:checked');
+            const exQ3 = document.querySelector('input[name="ex-q3"]:checked');
+            const exQ4 = document.querySelector('input[name="ex-q4"]:checked');
+            const exQ5 = document.querySelector('input[name="ex-q5"]:checked');
+
+            if (!exQ1 || !exQ2 || !exQ3 || !exQ4 || !exQ5) {
+                showCustomMessage("Por favor responda las 5 preguntas antes de enviar la evaluación.", "error");
+                return;
+            }
+
+            let score = 0;
+            if (exQ1.value === 'b') score++; // FirmaEC
+            if (exQ2.value === 'b') score++; // En Elaboracion
+            if (exQ3.value === 'a') score++; // Sí, asocia
+            if (exQ4.value === 'b') score++; // No obligatorio
+            if (exQ5.value === 'a') score++; // Crear Ciudadano
+
+            const examCard = document.getElementById('exam-card');
+
+            if (score >= 4) {
+                // APROBADO: Generate certificate
+                examCard.innerHTML = `
+                    <div class="p-6 text-center space-y-6">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">¡Felicidades, has aprobado el curso!</h3>
+                            <p class="text-xs text-slate-500 mt-1">Obtuviste una puntuación de <strong class="text-emerald-600">${score}/5 respuestas correctas</strong> (80% o superior).</p>
+                        </div>
+
+                        <!-- Diploma Visual Certificate -->
+                        <div class="border-4 border-double border-slate-300 p-6 bg-slate-50 rounded-xl relative max-w-lg mx-auto shadow-inner text-slate-800" id="certificate-print">
+                            <div class="absolute inset-0 bg-contain bg-center opacity-[0.03]" style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80')"></div>
+                            
+                            <div class="relative z-10 space-y-4">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-teal-600">CERTIFICADO DE APROBACIÓN</span>
+                                <p class="text-xs italic text-slate-500">Se otorga con orgullo el presente reconocimiento a:</p>
+                                
+                                <h4 class="text-lg font-bold text-slate-900 underline decoration-teal-500 decoration-2">Funcionario de SIDOC</h4>
+                                
+                                <p class="text-[11px] text-slate-600 max-w-sm mx-auto leading-relaxed">
+                                    Por haber culminado y aprobado satisfactoriamente todos los módulos teóricos y simuladores prácticos del 
+                                    <strong>Curso de Capacitación Autoinstruccional para el Sistema de Gestión Documental y Archivo (SIDOC)</strong>, con una validez académica de 40 horas pedagógicas.
+                                </p>
+
+                                <div class="grid grid-cols-2 gap-4 pt-6 text-[9px] text-slate-400">
+                                    <div>
+                                        <div class="h-0.5 bg-slate-300 mx-auto w-24 mb-1"></div>
+                                        <span>DIRECCIÓN DE TALENTO HUMANO</span>
+                                    </div>
+                                    <div>
+                                        <div class="h-0.5 bg-slate-300 mx-auto w-24 mb-1"></div>
+                                        <span>ADMINISTRADOR DEL SISTEMA SIDOC</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-3 justify-center">
+                            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition">
+                                <i class="fa-solid fa-print mr-1"></i> Imprimir Diploma
+                            </button>
+                            <button onclick="resetExam()" class="border px-4 py-2 rounded-lg text-xs font-semibold hover:bg-slate-50 text-slate-600">
+                                Rendir Evaluación Nuevamente
+                            </button>
+                        </div>
+                    </div>
+                `;
+                // Mark the final evaluation as completed
+                completedLessons['evaluacion'] = true;
+                updateProgressUI();
+            } else {
+                // REPROBADO: Invite retry
+                examCard.innerHTML = `
+                    <div class="p-6 text-center space-y-6">
+                        <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Evaluación No Aprobada</h3>
+                            <p class="text-xs text-slate-500 mt-1">Obtuviste <strong class="text-rose-600">${score}/5 respuestas correctas</strong>. Se requiere un mínimo de 4 aciertos para aprobar.</p>
+                        </div>
+                        <p class="text-xs text-slate-400 max-w-sm mx-auto">
+                            Te recomendamos revisar los módulos de "Gestión Documental" y el "Explorador de Bandejas" para solventar tus dudas y volver a intentarlo.
+                        </p>
+                        <button onclick="resetExam()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2 rounded-lg text-xs transition">
+                            Reintentar Evaluación
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function resetExam() {
+            loadLesson('evaluacion');
+        }
+    </script>
+</body>
+</html>
